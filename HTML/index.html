@@ -5182,6 +5182,9 @@ typedef enum SvtAv1FrameUpdateType {
                 <li><code class="code-bold">1</code>：开启 IBC 和调色板预测</li>
                 <li><code class="code-bold">2</code>：自适应开启 IBC 和调色板预测</li>
             </ul>
+            <code class="code-bold">--enable-intrabc</code>
+            <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 0~1，默认由预设参数决定&gt;手动指定 0：关闭/1：开启帧内块拷贝模式（10 以内的 <code>--preset</code> 参数值会开启）。此模式的强度级别同样由编码预设参数设定。</p>
+
             <code class="code-bold">--lookahead</code>
             <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 -1~120，默认 -1：自动&gt;指定前瞻进程搜索距离</p>
             <code class="code-bold">--hierarchical-levels</code>
