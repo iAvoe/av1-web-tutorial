@@ -5166,9 +5166,9 @@ typedef enum SvtAv1FrameUpdateType {
                 <li><b>1s</b>~<b>2147483647s</b>：每 n 秒设立一个关键帧（推荐）</li>
             </ul>
             <ul class="list-dotless text-smaller">
-                <li><code class="code-bold">--hierarchical-levels 3</code>：<span class="text-blue-math">\(2^3 = 8\)</span>，即推荐值为 8 的倍数之上加 1</li>
-                <li><code class="code-bold">--hierarchical-levels 4</code>：<span class="text-blue-math">\(2^4 = 16\)</span>，即推荐值为 16 的倍数之上加 1</li>
-                <li><code class="code-bold">--hierarchical-levels 5</code>：<span class="text-blue-math">\(2^5 = 32\)</span>，即推荐值为 32 的倍数之上加 1</li>
+                <li><code class="code-bold">--hierarchical-levels 3</code>：推荐值为 <span class="text-blue-math">\(2^3 = 8\)</span> 的倍数之上加 1</li>
+                <li><code class="code-bold">--hierarchical-levels 4</code>：推荐值为 <span class="text-blue-math">\(2^4 = 16\)</span> 的倍数之上加 1</li>
+                <li><code class="code-bold">--hierarchical-levels 5</code>：推荐值为 <span class="text-blue-math">\(2^5 = 32\)</span> 的倍数之上加 1</li>
                 <li><code class="code-bold">--hierarchical-levels 6</code>（<code class="code-bold">&#45;&#45;preset &lt;= 8</code>）：<span class="text-blue-math">\(2^6 = 64\)</span>，即推荐值为 64 的倍数之上加 1</li>
             </ul>
             <code class="code-bold">&#45;&#45;irefresh-type</code>
@@ -5188,7 +5188,8 @@ typedef enum SvtAv1FrameUpdateType {
             <code class="code-bold">--lookahead</code>
             <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 -1~120，默认 -1：自动&gt;指定前瞻进程搜索距离</p>
             <code class="code-bold">--hierarchical-levels</code>
-            <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 2~5，默认 4，<span class="text-blue-emph"><code>&#45;&#45;preset 12~13</code> 下默认 5</span>，<span class="text-red-emph"> <code>&#45;&#45;fast-decode</code>，被<code>&#45;&#45;pred-struct</code>覆盖< /span>&gt;指定每个 GOP 于底层之上的分层预测结构层数。越高则帧间冗余功能越强、尖塔混合参考帧越多、负责解码每个 GOP 的 OBU 越多、编码速度越慢、解码压力越大（带宽压力越小）、串流时的网络信号质量要求越高。类似于设定连续 B 帧长度——2: 共 3 层，3: 共 4 层，5: 共 6 层。</p>
+            <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 2~5，默认 4，<span class="text-blue-emph"><code>&#45;&#45;preset 12~13</code> 下默认 5</span>，<span class="text-red-emph"><code>&#45;&#45;fast-decode</code>，被<code>&#45;&#45;pred-struct</code>覆盖</span>&gt;指定每个 GOP 于底层之上的分层预测结构层数。越高则帧间冗余功能越强、尖塔混合参考帧越多、负责解码每个 GOP 的 OBU 越多、编码速度越慢、解码压力越大（带宽压力越小）、串流时的网络信号质量要求越高。类似于设定连续 B 帧长度——2: 共 3 层，3: 共 4 层，5: 共 6 层。</p>
+            <p class="font-monospace pl-5 m-0 overflow-auto"><span class="text-blue-emph">未来版本——1：共 2 层（见 <a href="https://gitlab.com/AOMediaCodec/SVT-AV1/-/commit/ca13feb0991649dc4341c9e6d072ea38efa15c4b">GitLab PR</a>）</span></p>
             <code class="code-bold">&#45;&#45;pred-struct</code>
             <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 1~2，默认 2，<span class="text-red-emph">覆盖 <code>--hierarchical-levels</code></span>&gt;指定帧间预测模式——1: 低延迟编解码（限为单层，关闭混合参考模式，并影响一些编码模式的强度，映射到 <code>rtc_tune = true</code>、<code>LOW_DELAY_B</code>），2: 支持随机访问（不限制，开启混合参考模式）。</p>
             <pre><code class="text-smaller language-cpp">
@@ -14888,7 +14889,7 @@ ssimulacra2_rs: Mean: 83.68623603, Median: 83.96666350, Std Dev: 3.66503275, 5th
                 <img loading="lazy" src="files/bench-x265-vs-svtav1/p2/OB_HYOUKA__SSIMULACRA_2_1.png" alt="P2 HYOUKA SSIMU2" class="img-medium">
             </div>
 
-            <h4>（8/8）SVT-AV1 “保守满血模式”测试分析</h4>
+            <h4>（8/8）SVT-AV1“保守满血模式”测试分析</h4>
             <p>注：全功能 B 帧与画质优先参数设置。</p>
             <ol class="text-smaller">
                 <li>SVT-AV1 在综合动画场景中可以在所有指标优于 x265 的情况下选择优化速度、码率或画质，从而更贴合不同用户的需求
