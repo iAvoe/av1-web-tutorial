@@ -4628,6 +4628,7 @@ if ($null -ne $cl) { return "--chroma-sample-position $cl" }
             </div>
             <code class="code-bold">--color-format</code>
             <p class="font-monospace pl-5 m-0 overflow-auto">&lt;整数 0~3，默认 1&gt;指定输入视频的 YUV 色彩空间格式——0: 400，1: 420，2: 422，3: 444</p>
+            <p class="font-monospace pl-5 m-0 overflow-auto">v4.2.0 中仍然仅支持 420，其它选项会报错；输入前需要转换</p>
             <code class="code-bold">--matrix-coefficients</code>
             <p class="font-monospace pl-5 m-0 overflow-auto">&lt;部分整数 0~14，默认 2（留空）&gt;播放用矩阵格式/系数指标：</p>
             <ul class="list-dotless text-smaller">
